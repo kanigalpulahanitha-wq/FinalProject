@@ -8,27 +8,32 @@ app = Flask("Emotion Detector")
 @app.route("/emotionDetector")
 def sent_detector():
     """Detect emotions from the provided text."""
-    text_to_analyze = request.args.get('textToAnalyze')
+    text_to_analyze = request.args.get("textToAnalyze")
     result = emotion_detector(text_to_analyze)
 
-    if result['dominant_emotion'] is None:
+    if result["dominant_emotion"] is None:
         return "Invalid text! Please try again!"
+
+    anger = result["anger"]
+    disgust = result["disgust"]
+    fear = result["fear"]
+    joy = result["joy"]
+    sadness = result["sadness"]
+    dominant = result["dominant_emotion"]
 
     return (
         f"For the given statement, the system response is "
-        f"'anger': {result['anger']}, "
-        f"'disgust': {result['disgust']}, "
-        f"'fear': {result['fear']}, "
-        f"'joy': {result['joy']}, "
-        f"'sadness': {result['sadness']}. "
-        f"The dominant emotion is {result['dominant_emotion']}."
+        f"anger: {anger}, disgust: {disgust}, "
+        f"fear: {fear}, joy: {joy}, "
+        f"sadness: {sadness}. "
+        f"The dominant emotion is {dominant}."
     )
 
 
 @app.route("/")
 def render_index_page():
     """Render the main index page."""
-    return render_template('index.html')
+    return render_template("index.html")
 
 
 if __name__ == "__main__":
